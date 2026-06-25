@@ -1,0 +1,13 @@
+.venv/
+output/
+# 外部仓库当依赖,不纳入本项目版本管理(用 external/SETUP.md 重新克隆)
+external/*/
+!external/_bridges/
+!external/*.sh
+!external/SETUP.md
+__pycache__/
+*.pyc
+.DS_Store
+# 绝不提交任何含登录态的文件
+*cookie*
+*.cookies
