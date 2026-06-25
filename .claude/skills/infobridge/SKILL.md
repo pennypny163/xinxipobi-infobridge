@@ -30,12 +30,19 @@ description: 信息破壁——把微信公众号、小红书、B站、知乎、
 
 ## 怎么动手
 
-工作目录与解释器固定：
+先定位 InfoBridge 仓库根目录（含 `infobridge/` 包的那一层）。本 skill 位于仓库的
+`.claude/skills/infobridge/`，所以仓库根 = 本 skill 目录的上溯三级；通常它也就是用户
+打开 Claude 的工作目录。进到该目录、备好解释器：
 
 ```bash
-cd /Users/panningyi/Desktop/信息破壁
-PY=.venv/bin/python    # 胶水层用这个 venv
+# 若当前已在仓库根（能看到 infobridge/ 目录）则无需 cd
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+
+# 解释器：优先用本仓库 venv，没有就用系统 python3（首次需 pip install -r requirements.txt）
+PY="$([ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)"
 ```
+
+> 首次使用：`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`。
 
 ### 第一步：识别平台，选定 provider
 

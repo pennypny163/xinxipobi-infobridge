@@ -6,6 +6,22 @@
 > **红线（贯穿全代码）**：① 只抓公开内容；② 不破解签名或访问控制；③ 不采集他人个人画像字段（IP/年龄/学历/公司…）。
 > 详见 `infobridge/guardrails/`。
 
+## 第三方项目归属与个人自用声明
+
+本项目本身**不实现任何抓取**，只是一层"调度 + 统一 schema + 洞察 + 知识库"的胶水。
+真正的内容获取由下列各自独立、各有其开源许可证的第三方项目完成，版权与维护均归原作者：
+
+- 微信 → [bzd6661/wechat-article-for-ai](https://github.com/bzd6661/wechat-article-for-ai)
+- 小红书 → [JoeanAmier/XHS-Downloader](https://github.com/JoeanAmier/XHS-Downloader)
+- B站 / 知乎 / 微博 → [NanmiCoder/MediaCrawler](https://github.com/NanmiCoder/MediaCrawler)
+- 微博整号归档（可选）→ [dataabc/weibo-crawler](https://github.com/dataabc/weibo-crawler)
+
+这些项目**不随本仓库分发**，请按 [external/SETUP.md](external/SETUP.md) 自行克隆并遵守其各自许可证。
+
+> ⚠️ **请仅用于个人知识管理 / 学术研究 / 内容归档**，遵守各平台服务条款与 robots 协议，
+> 避免高频抓取或任何商业滥用。**不要分享带你 Cookie/登录态的配置，也不要将抓取到的内容打包外发**——
+> 自己存档看是一回事，传播是另一回事（叠加著作权与个人信息保护问题）。使用本工具产生的一切后果由使用者自负。
+
 ## 两种 provider：external（默认）/ native
 
 InfoBridge **自己不抓取**，而是把成熟开源项目当外部依赖/子进程调用（路线 A），
